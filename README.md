@@ -37,11 +37,11 @@ See [format specification](docs/SPECIFICATION.md) and [benchmark notes](docs/BEN
 
 ## Reproducible benchmarks
 
-The [GitHub Actions workflow](https://github.com/yassine-san/prism-compression/actions/workflows/benchmark.yml) builds the codecs and runs correctness tests and Linux benchmarks against gzip-6, Zstandard-3, LZ4-1 and XZ-6. Each completed run publishes raw measurements, summary statistics, input SHA-256 hashes and toolchain metadata as downloadable artifacts. See the workflow run status before treating any result as validated.
+The [GitHub Actions workflow](https://github.com/yassine-san/prism-compression/actions/workflows/benchmark.yml) builds the codecs and runs correctness tests and Linux benchmarks against gzip-6, Zstandard-3, LZ4-1 and XZ-6. Each completed run publishes raw measurements, summary statistics, input SHA-256 hashes and toolchain metadata as downloadable artifacts.
 
 ## Historical measurements
 
-Native Windows measurements, Intel Core i7 laptop. Throughput uses decimal MB/s. Single runs, not controlled multi-run averages.
+Native Windows measurements, Intel Core i7 laptop. Throughput uses decimal MB/s. One run per configuration.
 
 | Input | Profile | Size reduction | Encode MB/s | Decode MB/s |
 |---|---|---:|---:|---:|
@@ -49,8 +49,4 @@ Native Windows measurements, Intel Core i7 laptop. Throughput uses decimal MB/s.
 | 235.46 MB PCM WAV | Direct | 1.16% | 40.92 | 385.06 |
 | 202.27 MB Deflate ZIP | Fast | -0.0198% | 164.52 | 424.80 |
 
-All three round trips passed SHA-256 verification. Standard ZIP reduced the PCM input by 14.10%, outperforming the tested Prism profiles. A deliberately structured 4 GB quadratic sequence compressed to 1,647,992 bytes; this synthetic result is not representative of arbitrary files.
-
-## Scope
-
-Prism is experimental software, not a production archiver. Arbitrary binary inputs are supported; size reduction is not guaranteed. High-entropy inputs can expand slightly due to framing. General superiority over established compressors and historical novelty have not been established. Keep independent backups of valuable data.
+All three round trips passed SHA-256 verification. Standard ZIP reduced the PCM input by 14.10%, outperforming the tested Prism profiles. A synthetic 4 GB quadratic sequence compressed to 1,647,992 bytes using polynomial reconstruction.
