@@ -9,3 +9,20 @@ The quadratic fixture is intentionally highly structured. High byte entropy alon
 ## Limitations
 
 Independent blocks do not exploit cross-block dependencies. Fixed-width residuals are sensitive to outliers. Exhaustive selection is expensive. The file checksum is intended for accidental corruption detection, not authentication. Decoder hardening and atomic output handling are outside the validated scope.
+
+## Reproduction on Linux
+
+Install GCC, Make, Python 3.11+, gzip, zstd, lz4 and xz-utils. Then run:
+
+```sh
+make -j2
+python3 scripts/benchmark.py --generate --input ci-input --output ci-results/synthetic --repeats 3
+```
+
+For the public Canterbury Corpus, download the archive from https://corpus.canterbury.ac.nz/resources/cantrbry.tar.gz, record its SHA-256 and extract it into `ci-corpus`, then run:
+
+```sh
+python3 scripts/benchmark.py --input ci-corpus --output ci-results/canterbury --repeats 3
+```
+
+The archive hash is recorded at retrieval, not pinned to a previously authenticated digest. Fixture content hashes and tool versions are included with each run. Timings include process launch and file I/O; file cache state is uncontrolled. Comparisons use explicit single-threaded settings where applicable, not equivalent compression-effort levels. Gzip represents the Deflate codec with gzip framing, not a ZIP container. XZ uses LZMA2. Shared CI runners vary in hardware and load; compare results within a run rather than treating throughput as a fixed hardware guarantee. Reported minimum, maximum, median and population standard deviation are descriptive statistics for three runs, not confidence intervals.

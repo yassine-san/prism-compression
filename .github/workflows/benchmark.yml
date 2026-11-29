@@ -1,0 +1,69 @@
+name: Build and benchmark
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install comparison codecs
+        run: sudo apt-get update && sudo apt-get install -y zstd lz4 gzip xz-utils
+      - name: Build
+        run: make -j2
+      - name: Correctness tests
+        run: |
+          python3 test.py ./prism_baseline
+          python3 test.py ./prism_experimental
+          python3 test_alternatives.py
+          python3 test_frontier.py
+      - name: Deterministic fixtures and benchmarks
+        run: python3 scripts/benchmark.py --generate --input ci-input --output ci-results/synthetic --repeats 3
+      - name: Download Canterbury Corpus
+        run: |
+          mkdir -p ci-corpus
+          curl --fail --location --retry 3 https://corpus.canterbury.ac.nz/resources/cantrbry.tar.gz -o "$RUNNER_TEMP/cantrbry.tar.gz"
+          sha256sum "$RUNNER_TEMP/cantrbry.tar.gz" | tee ci-results/canterbury-archive.sha256
+          tar -xzf "$RUNNER_TEMP/cantrbry.tar.gz" -C ci-corpus --no-same-owner --no-same-permissions
+      - name: Public corpus benchmark
+        run: python3 scripts/benchmark.py --input ci-corpus --output ci-results/canterbury --repeats 3
+      - name: Publish summary
+        run: |
+          cat ci-results/synthetic/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          printf '\n## Canterbury Corpus\n\n' >> "$GITHUB_STEP_SUMMARY"
+          cat ci-results/canterbury/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload raw measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-benchmark-results
+          path: ci-results/
+          if-no-files-found: warn
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build native Windows executables
+        shell: bash
+        run: |
+          export PATH="/c/mingw64/bin:$PATH"
+          command -v g++
+          g++ --version
+          CXX=g++ bash build-windows.sh
+      - name: Round-trip verification
+        shell: pwsh
+        run: ./Test-RoundTrip.ps1 -OutputDirectory ci-windows-tests
+      - name: Upload Windows test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-roundtrip-results
+          path: ci-windows-tests/

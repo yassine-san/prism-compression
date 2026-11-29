@@ -16,3 +16,7 @@ alternatives
 frontier
 measure
 generate_large
+ci-input/
+ci-corpus/
+ci-results/
+ci-windows-tests/

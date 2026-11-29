@@ -1,5 +1,7 @@
 # Prism
 
+[![Build and benchmark](https://github.com/yassine-san/prism-compression/actions/workflows/benchmark.yml/badge.svg)](https://github.com/yassine-san/prism-compression/actions/workflows/benchmark.yml)
+
 Experimental lossless compression engine written in C++17. Prism evaluates reversible representations of arbitrary binary streams under bounded memory, with raw-block fallback when encoding does not reduce size. No external compression libraries are required by the codecs.
 
 ## Architecture
@@ -33,7 +35,11 @@ For Windows x64, cross-build with MinGW-w64 using `bash build-windows.sh` from a
 
 See [format specification](docs/SPECIFICATION.md) and [benchmark notes](docs/BENCHMARKS.md).
 
-## Selected results
+## Reproducible benchmarks
+
+The [GitHub Actions workflow](https://github.com/yassine-san/prism-compression/actions/workflows/benchmark.yml) builds the codecs and runs correctness tests and Linux benchmarks against gzip-6, Zstandard-3, LZ4-1 and XZ-6. Each completed run publishes raw measurements, summary statistics, input SHA-256 hashes and toolchain metadata as downloadable artifacts. See the workflow run status before treating any result as validated.
+
+## Historical measurements
 
 Native Windows measurements, Intel Core i7 laptop. Throughput uses decimal MB/s. Single runs, not controlled multi-run averages.
 
