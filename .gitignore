@@ -20,3 +20,4 @@ ci-input/
 ci-corpus/
 ci-results/
 ci-windows-tests/
+ci-corpus-mirror/

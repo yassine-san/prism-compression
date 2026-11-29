@@ -19,10 +19,10 @@ make -j2
 python3 scripts/benchmark.py --generate --input ci-input --output ci-results/synthetic --repeats 3
 ```
 
-For the public Canterbury Corpus, download the archive from https://corpus.canterbury.ac.nz/resources/cantrbry.tar.gz, record its SHA-256 and extract it into `ci-corpus`, then run:
+For the public Canterbury Corpus, CI checks out the mirror https://github.com/nabcouwer/cantrbry at commit `110a81a54fd74b66c74ce836e44d8ca70ed346ea`. It copies only the eleven canonical files and checks their sizes against the official inventory at https://corpus.canterbury.ac.nz/descriptions/. For local reproduction, copy those same eleven files into `ci-corpus`, then run:
 
 ```sh
 python3 scripts/benchmark.py --input ci-corpus --output ci-results/canterbury --repeats 3
 ```
 
-The archive hash is recorded at retrieval, not pinned to a previously authenticated digest. Fixture content hashes and tool versions are included with each run. Timings include process launch and file I/O; file cache state is uncontrolled. Comparisons use explicit single-threaded settings where applicable, not equivalent compression-effort levels. Gzip represents the Deflate codec with gzip framing, not a ZIP container. XZ uses LZMA2. Shared CI runners vary in hardware and load; compare results within a run rather than treating throughput as a fixed hardware guarantee. Reported minimum, maximum, median and population standard deviation are descriptive statistics for three runs, not confidence intervals.
+The mirror revision is pinned and recorded. File sizes match the official inventory; byte-for-byte identity with the original archive has not been independently established. Fixture content hashes and tool versions are included with each run. Timings include process launch and file I/O; file cache state is uncontrolled. Comparisons use explicit single-threaded settings where applicable, not equivalent compression-effort levels. Gzip represents the Deflate codec with gzip framing, not a ZIP container. XZ uses LZMA2. Shared CI runners vary in hardware and load; compare results within a run rather than treating throughput as a fixed hardware guarantee. Reported minimum, maximum, median and population standard deviation are descriptive statistics for three runs, not confidence intervals.
