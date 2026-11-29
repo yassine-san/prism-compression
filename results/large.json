@@ -1,0 +1,26 @@
+{
+  "description": "Synthetic uint32 little-endian sequence x_i = i*i + 17*i + 91 mod 2^32; intentionally highly structured, not a representative file",
+  "original": 4000000000,
+  "compressed": 1647992,
+  "ratio": 2427.1962485254785,
+  "encode": {
+    "wall_s": 6.974857571,
+    "user_s": 6.64751,
+    "system_s": 0.317095,
+    "cpu_pct": 99.853007,
+    "peak_rss_kib": 1792,
+    "MB_s": 573.4884131012458
+  },
+  "decode": {
+    "wall_s": 9.222277464,
+    "user_s": 7.840854,
+    "system_s": 1.32815,
+    "cpu_pct": 99.422339,
+    "peak_rss_kib": 1792,
+    "MB_s": 433.7323416709554
+  },
+  "sha256": "2f1999fd7c341e80e8f91abc7405ad0b0289e6e88ae369eb72ffda1e42d5ea9f",
+  "restored_sha256": "2f1999fd7c341e80e8f91abc7405ad0b0289e6e88ae369eb72ffda1e42d5ea9f",
+  "verified": true,
+  "repeats": 1
+}
