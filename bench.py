@@ -21,7 +21,6 @@ def fixtures():
 
     def save(name, b):
         (D / name).write_bytes(b)
-    # Existing local text and source; no internet or research retrieval.
     texts = []
     for p in sorted(pathlib.Path('/usr/share/common-licenses').glob('*')):
         if p.is_file():

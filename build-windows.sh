@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Maintainer-only cross-build; end users run the supplied EXEs without a compiler.
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 CXX="${CXX:-x86_64-w64-mingw32-g++}"
